@@ -20,6 +20,6 @@ Exécuter `python run.py` depuis la racine avec Python 3.10+ et SQLite intégré
 
 Le [classeur de contrôle](Controle-Activations.xlsx) recalcule les mouvements à partir des événements dédoublonnés. Le total de la dernière semaine est de 450 et l'écart avec SQL est nul pour les neuf couples semaine-canal. Cette photographie Excel reste indépendante de la régénération Python.
 
-Le [projet Power BI](powerbi/Activations.pbip) est fourni en sources. [L'aide](docs/powerbi.md) décrit les contrôles statiques et l'actualisation. L'ouverture dans Power BI Desktop et l'exécution du DAX restent à valider. Le [dictionnaire](docs/dictionnaire.md) donne les conventions métier.
+Le [projet Power BI](powerbi/Activations.pbip) est fourni en sources. [L'aide](docs/powerbi.md) décrit les contrôles statiques et l'actualisation. Le projet a été ouvert et actualisé dans Power BI Desktop. À la première ouverture, choisir **Accueil → Actualiser** pour charger les données embarquées. Les activations nettes de la semaine se réconcilient avec le total de 450 attendu. Le [dictionnaire](docs/dictionnaire.md) donne les conventions métier.
 
 Il s'agit d'une étude personnelle sur des données fictives, sans coordonnées, identifiants clients ni accès à un système d'entreprise.

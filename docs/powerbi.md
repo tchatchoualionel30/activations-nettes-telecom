@@ -12,7 +12,7 @@ Décompresser l'intégralité du dépôt, garder les dossiers Activations.Report
 
 Flux, Cohortes, Objectifs et Retards reçoivent chacun les filtres des dimensions Semaines et Canaux. Rejets dépend uniquement de Semaines. Toutes les relations vont de la dimension vers les faits. Chaque indicateur est défini dans [les mesures DAX](../powerbi/mesures.dax).
 
-Les tests statiques contrôlent les fichiers de projet, les neuf relations, les clés des dimensions, la correspondance exacte des partitions avec les CSV et les références aux champs des 32 objets visuels et textes. Ils recherchent les recouvrements et les sorties de page. Ils ne lancent ni Power BI Desktop ni le moteur DAX. L'ouverture et les valeurs des visuels restent à valider dans l'outil.
+Les tests statiques contrôlent les fichiers de projet, les neuf relations, les clés des dimensions, la correspondance exacte des partitions avec les CSV et les références aux champs des 32 objets visuels et textes. Ils recherchent les recouvrements et les sorties de page. Ils ne lancent ni Power BI Desktop ni le moteur DAX. Le projet a été ouvert et actualisé dans Power BI Desktop. À la première ouverture, choisir **Accueil → Actualiser** pour charger les données embarquées. Les activations nettes de la semaine se réconcilient avec le total de 450 attendu.
 
 ## Variante sur fichiers CSV
 
