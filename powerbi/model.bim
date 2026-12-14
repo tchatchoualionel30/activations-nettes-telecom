@@ -1,0 +1,464 @@
+{
+  "name": "Activations",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "tables": [
+      {
+        "name": "Flux",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string"
+          },
+          {
+            "name": "produit",
+            "sourceColumn": "produit",
+            "dataType": "string"
+          },
+          {
+            "name": "action",
+            "sourceColumn": "action",
+            "dataType": "string"
+          },
+          {
+            "name": "date_action",
+            "sourceColumn": "date_action",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "recu",
+            "sourceColumn": "recu",
+            "dataType": "dateTime"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Flux",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/flux.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}, {\"canal\", type text}, {\"event_id\", type text}, {\"id\", type text}, {\"produit\", type text}, {\"action\", type text}, {\"date_action\", type date}, {\"recu\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Activations",
+            "expression": "CALCULATE(COUNTROWS(Flux), Flux[action]=\"ON\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Résiliations",
+            "expression": "CALCULATE(COUNTROWS(Flux), Flux[action]=\"OFF\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nettes",
+            "expression": "[Activations] - [Résiliations]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Objectif net",
+            "expression": "SUM(Objectifs[objectif])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Écart net",
+            "expression": "IF(NOT(ISBLANK([Objectif net])), [Nettes] - [Objectif net])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cohorte à J7",
+            "expression": "IF(MIN(Cohortes[mature])=1,DIVIDE(SUM(Cohortes[active_j7]),COUNTROWS(Cohortes)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Annulations",
+            "expression": "SUM(Cohortes[annulee])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Délai médian",
+            "expression": "MEDIAN(Cohortes[delai])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Retards reçus",
+            "expression": "COUNTROWS(Retards) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rejets globaux",
+            "expression": "COUNTROWS(Rejets) + 0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Commandes",
+            "expression": "COUNTROWS(Cohortes)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "État de cohorte",
+            "expression": "IF(MIN(Cohortes[mature])=1,\"Mature\",\"Immature\")",
+            "formatString": "General"
+          }
+        ]
+      },
+      {
+        "name": "Cohortes",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string"
+          },
+          {
+            "name": "produit",
+            "sourceColumn": "produit",
+            "dataType": "string"
+          },
+          {
+            "name": "commande",
+            "sourceColumn": "commande",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "mature",
+            "sourceColumn": "mature",
+            "dataType": "int64"
+          },
+          {
+            "name": "active_j7",
+            "sourceColumn": "active_j7",
+            "dataType": "int64"
+          },
+          {
+            "name": "delai",
+            "sourceColumn": "delai",
+            "dataType": "int64"
+          },
+          {
+            "name": "annulee",
+            "sourceColumn": "annulee",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohortes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/cohortes.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}, {\"canal\", type text}, {\"id\", type text}, {\"produit\", type text}, {\"commande\", type date}, {\"mature\", Int64.Type}, {\"active_j7\", Int64.Type}, {\"delai\", Int64.Type}, {\"annulee\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Objectifs",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          },
+          {
+            "name": "objectif",
+            "sourceColumn": "objectif",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Objectifs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/data/objectifs.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}, {\"canal\", type text}, {\"objectif\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Retards",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string"
+          },
+          {
+            "name": "date_action",
+            "sourceColumn": "date_action",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "recu",
+            "sourceColumn": "recu",
+            "dataType": "dateTime"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Retards",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/retards.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}, {\"canal\", type text}, {\"event_id\", type text}, {\"date_action\", type date}, {\"recu\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Rejets",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          },
+          {
+            "name": "offre",
+            "sourceColumn": "offre",
+            "dataType": "string"
+          },
+          {
+            "name": "motif",
+            "sourceColumn": "motif",
+            "dataType": "string"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rejets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/rejets.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}, {\"event_id\", type text}, {\"id\", type text}, {\"canal\", type text}, {\"offre\", type text}, {\"motif\", type text}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Semaines",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Semaines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/exports/semaines.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"semaine\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Canaux",
+        "columns": [
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Canaux",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Dossier & \"/data/canaux.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Donnees = Table.TransformColumnTypes(Entetes, {{\"canal\", type text}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Relation0",
+        "fromTable": "Flux",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation1",
+        "fromTable": "Flux",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation2",
+        "fromTable": "Cohortes",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation3",
+        "fromTable": "Cohortes",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation4",
+        "fromTable": "Objectifs",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation5",
+        "fromTable": "Objectifs",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation6",
+        "fromTable": "Retards",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation7",
+        "fromTable": "Retards",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation8",
+        "fromTable": "Rejets",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Dossier",
+        "kind": "m",
+        "expression": "\"C:/demo\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

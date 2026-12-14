@@ -1,0 +1,192 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "7bca6b2280b016d0d1a0",
+  "position": {
+    "x": 24,
+    "y": 492,
+    "width": 1232,
+    "height": 207,
+    "z": 1200,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Semaines"
+                    }
+                  },
+                  "Property": "semaine"
+                }
+              },
+              "queryRef": "Semaines.semaine",
+              "nativeQueryRef": "semaine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Canaux"
+                    }
+                  },
+                  "Property": "canal"
+                }
+              },
+              "queryRef": "Canaux.canal",
+              "nativeQueryRef": "canal"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flux"
+                    }
+                  },
+                  "Property": "Activations"
+                }
+              },
+              "queryRef": "Flux.Activations",
+              "nativeQueryRef": "Activations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flux"
+                    }
+                  },
+                  "Property": "Résiliations"
+                }
+              },
+              "queryRef": "Flux.Résiliations",
+              "nativeQueryRef": "Résiliations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flux"
+                    }
+                  },
+                  "Property": "Nettes"
+                }
+              },
+              "queryRef": "Flux.Nettes",
+              "nativeQueryRef": "Nettes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flux"
+                    }
+                  },
+                  "Property": "Objectif net"
+                }
+              },
+              "queryRef": "Flux.Objectif net",
+              "nativeQueryRef": "Objectif net"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flux"
+                    }
+                  },
+                  "Property": "Écart net"
+                }
+              },
+              "queryRef": "Flux.Écart net",
+              "nativeQueryRef": "Écart net"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Contributions à l’écart'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#182B4B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

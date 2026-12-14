@@ -1,0 +1,23 @@
+Activations = CALCULATE(COUNTROWS(Flux), Flux[action]="ON")
+
+Résiliations = CALCULATE(COUNTROWS(Flux), Flux[action]="OFF")
+
+Nettes = [Activations] - [Résiliations]
+
+Objectif net = SUM(Objectifs[objectif])
+
+Écart net = IF(NOT(ISBLANK([Objectif net])), [Nettes] - [Objectif net])
+
+Cohorte à J7 = IF(MIN(Cohortes[mature])=1,DIVIDE(SUM(Cohortes[active_j7]),COUNTROWS(Cohortes)))
+
+Annulations = SUM(Cohortes[annulee])
+
+Délai médian = MEDIAN(Cohortes[delai])
+
+Retards reçus = COUNTROWS(Retards) + 0
+
+Rejets globaux = COUNTROWS(Rejets) + 0
+
+Commandes = COUNTROWS(Cohortes)
+
+État de cohorte = IF(MIN(Cohortes[mature])=1,"Mature","Immature")

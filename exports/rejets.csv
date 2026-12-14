@@ -1,0 +1,5 @@
+﻿event_id,id,canal,produit,offre,action,date_action,recu,semaine,semaine_reception,motif
+E01692,C01647,Web,,X99,ON,2026-12-06,2026-12-06,2026-11-30,2026-11-30,Offre non mappée
+E01693,C01648,Boutiques,,X99,ON,2026-12-06,2026-12-06,2026-11-30,2026-11-30,Offre non mappée
+E01694,C01649,Partenaires,,X99,ON,2026-12-06,2026-12-06,2026-11-30,2026-11-30,Offre non mappée
+E01695,C-ABS,,,,ON,2026-12-06,2026-12-06,2026-11-30,2026-11-30,Commande absente

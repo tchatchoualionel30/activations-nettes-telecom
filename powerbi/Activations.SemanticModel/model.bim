@@ -1,0 +1,562 @@
+{
+  "name": "Activations",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "tables": [
+      {
+        "name": "Flux",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "7e211f54-1665-5d8b-9b79-4531e1b2e8bf",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "29ab2995-11df-5e0c-9aa4-05674ea16498"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "5400a4f0-a916-5d1d-825a-ccae42ab4b97"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "e9ede684-8560-52d0-9201-d8f309d093c4"
+          },
+          {
+            "name": "produit",
+            "sourceColumn": "produit",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "bc5aca9b-cb4d-579a-8196-6691bffa385b"
+          },
+          {
+            "name": "action",
+            "sourceColumn": "action",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "120d4757-58bb-524b-ad95-e3d69972218a"
+          },
+          {
+            "name": "date_action",
+            "sourceColumn": "date_action",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "dc65c147-d7da-56b2-99d7-12392625f716",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "recu",
+            "sourceColumn": "recu",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "0140fdab-6f7b-5bf0-98fe-5ece51b7b6f1",
+            "formatString": "dd/MM/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Flux",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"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\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}, {\"canal\", type text}, {\"event_id\", type text}, {\"id\", type text}, {\"produit\", type text}, {\"action\", type text}, {\"date_action\", type date}, {\"recu\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Activations",
+            "expression": "CALCULATE(COUNTROWS(Flux), Flux[action]=\"ON\")",
+            "formatString": "#,0",
+            "lineageTag": "b3fb8a75-6f34-5b8e-ad41-6bb7ed8365ad"
+          },
+          {
+            "name": "Résiliations",
+            "expression": "CALCULATE(COUNTROWS(Flux), Flux[action]=\"OFF\")",
+            "formatString": "#,0",
+            "lineageTag": "d75c5791-b0a9-5854-9338-c64e01077e42"
+          },
+          {
+            "name": "Nettes",
+            "expression": "[Activations] - [Résiliations]",
+            "formatString": "#,0",
+            "lineageTag": "246d9e42-757b-5086-b032-d6334f02e871"
+          },
+          {
+            "name": "Objectif net",
+            "expression": "SUM(Objectifs[objectif])",
+            "formatString": "#,0",
+            "lineageTag": "12e324f8-030e-5760-8a17-35fcf40e5737"
+          },
+          {
+            "name": "Écart net",
+            "expression": "IF(NOT(ISBLANK([Objectif net])), [Nettes] - [Objectif net])",
+            "formatString": "#,0",
+            "lineageTag": "ca23a1ea-1238-513f-9e1b-98930dd979d1"
+          },
+          {
+            "name": "Cohorte à J7",
+            "expression": "IF(MIN(Cohortes[mature])=1,DIVIDE(SUM(Cohortes[active_j7]),COUNTROWS(Cohortes)))",
+            "formatString": "0.0%",
+            "lineageTag": "5749c646-c1e7-5ac2-90bc-5c0511c32915"
+          },
+          {
+            "name": "Annulations",
+            "expression": "SUM(Cohortes[annulee])",
+            "formatString": "#,0",
+            "lineageTag": "5ff17651-37f5-553d-88a5-05ed1cf0f08f"
+          },
+          {
+            "name": "Délai médian",
+            "expression": "MEDIAN(Cohortes[delai])",
+            "formatString": "0.0",
+            "lineageTag": "aa5b46f0-2b54-539f-8c4d-2f01e64cf181"
+          },
+          {
+            "name": "Retards reçus",
+            "expression": "COUNTROWS(Retards) + 0",
+            "formatString": "#,0",
+            "lineageTag": "dd1e687d-0a98-5944-b3b6-670bac20196c"
+          },
+          {
+            "name": "Rejets globaux",
+            "expression": "COUNTROWS(Rejets) + 0",
+            "formatString": "#,0",
+            "lineageTag": "0a49b00e-d371-55c6-91cb-8ec511bb9df4"
+          },
+          {
+            "name": "Commandes",
+            "expression": "COUNTROWS(Cohortes)",
+            "formatString": "#,0",
+            "lineageTag": "83894ef7-a782-5c38-a288-e225ca35f985"
+          },
+          {
+            "name": "État de cohorte",
+            "expression": "IF(MIN(Cohortes[mature])=1,\"Mature\",\"Immature\")",
+            "formatString": "General",
+            "lineageTag": "09b5eacb-605e-5593-ac7b-239b005034a0"
+          }
+        ],
+        "lineageTag": "82f0092a-6fa7-5dee-b0ca-208f8f199ff5"
+      },
+      {
+        "name": "Cohortes",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "b8376051-cb52-5eee-9e67-8751bf0f92e1",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "7b81909f-1e46-58f1-ae69-8765ade6b903"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "ec34da03-67e5-55fe-a853-c6cc8e55908e"
+          },
+          {
+            "name": "produit",
+            "sourceColumn": "produit",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "8ea62289-4128-5b2a-886f-a968dd848034"
+          },
+          {
+            "name": "commande",
+            "sourceColumn": "commande",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "1d310202-f7e4-5853-b93e-d3d38f9169b0",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "mature",
+            "sourceColumn": "mature",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "lineageTag": "6d3ebbb9-f75c-5a7b-a629-0c985de07e22"
+          },
+          {
+            "name": "active_j7",
+            "sourceColumn": "active_j7",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "lineageTag": "a3a8bb99-4d76-5e6e-ab04-7f90789fc44d"
+          },
+          {
+            "name": "delai",
+            "sourceColumn": "delai",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "lineageTag": "b5d449fd-c5b7-50aa-8b7a-5d15a82ea73f"
+          },
+          {
+            "name": "annulee",
+            "sourceColumn": "annulee",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "lineageTag": "aeca170f-c945-543d-827a-9dd7b7f4d110"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohortes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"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\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}, {\"canal\", type text}, {\"id\", type text}, {\"produit\", type text}, {\"commande\", type date}, {\"mature\", Int64.Type}, {\"active_j7\", Int64.Type}, {\"delai\", Int64.Type}, {\"annulee\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "4f0d4a8c-52e7-5f9f-abab-8cfa9b5beaca"
+      },
+      {
+        "name": "Objectifs",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "2240e20b-c4cd-5a72-bc99-5537b3cbd135",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "9862dc99-5c50-51a9-bf16-d1105905e1b6"
+          },
+          {
+            "name": "objectif",
+            "sourceColumn": "objectif",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "lineageTag": "f3d5dfdd-7fd2-5ef6-b18e-128aea7aeea7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Objectifs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"e797f3FqbmJmXqpOcmJeYo5OflJWanJJZhqXkYGRma6hoa6hmU54apKOkYEBspBTfmlJZmFparGOoZkpskRAYlFJal5iZhFIyhghZWSMYQxQCLsxQAlcxhgbYBgDFMJuDFAC3RgA\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}, {\"canal\", type text}, {\"objectif\", Int64.Type}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "08aa4c31-a71b-50e8-811c-b3ecd3e53bf6"
+      },
+      {
+        "name": "Retards",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "cefa018c-11c8-5ac2-9e0c-dc6ab9895769",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "caa117ac-32a1-5b04-85ae-3848fae62a24"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "523f3e78-982a-5942-80b1-43e0fd13d7c3"
+          },
+          {
+            "name": "date_action",
+            "sourceColumn": "date_action",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "ba542307-d1f1-51eb-a549-0cb1774250d9",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "recu",
+            "sourceColumn": "recu",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "0eb3bc21-cbe9-5810-af16-751713cce1e3",
+            "formatString": "dd/MM/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Retards",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"jc+xCsIwEMbx3Wc5IU3bXG9V3N0cS2xvCNQU29SXc/CRfAUtB2IhDYWD+5bf8H8/X/xgH2rXwvca620HrQ1c2ya43sPAzQQj36zzDC131u1OSpXGwFHeha+glTb7LNvr/Ddz9T9REArCJSpWkBFUCaqWqFxBpSASREtkVlAxI6RyRlgpOPRTcPeJx41lSEZoFqPJPiQUqmM0WYlUCc1jNNlK0kqo4GyHwN66YXMtSS1hFsfJXpJeQh3HyWKSYsI8jtebPw==\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}, {\"canal\", type text}, {\"event_id\", type text}, {\"date_action\", type date}, {\"recu\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "c60c54bb-8473-5948-af01-4dad81dbdd50"
+      },
+      {
+        "name": "Rejets",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "467b9a1f-7357-53fa-ae73-4c4ab60a0a53",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "event_id",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "2cc1d5c5-5cc0-545e-94ba-63a83e8974db"
+          },
+          {
+            "name": "id",
+            "sourceColumn": "id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "aed31e6a-b94e-58f1-81d8-9082e6745450"
+          },
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "594f2006-488f-5ff9-8c5c-9bb640d3cfd1"
+          },
+          {
+            "name": "offre",
+            "sourceColumn": "offre",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "3aaa6e02-8640-5e85-980a-96207b893d6a"
+          },
+          {
+            "name": "motif",
+            "sourceColumn": "motif",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "18eb86d9-e417-50e7-99d9-89095b8a09d2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rejets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"rZFNCsJADEb3PUUPkIH+We3SFrdWcKG7krYpDDgzdTrjnTyDCxceyCs4WgXBldAQ+B4JPAK5X650Imkq3oLrBiUeoNeqtdyA6jpNgI3hSkKLhqo3a2osDCSQS/pk5YbUv9ZCGd55qyBMswgKF8kcdlQD7LMMyjVEQZSyMGJB+oshi4NvLJ83+FJJX2Df3840euPRu4BcWcOPloYp7cloz2CD2pBErqf1z6Bgy3wLrv4UFkoIlC35WA/ubeQ9AA==\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}, {\"event_id\", type text}, {\"id\", type text}, {\"canal\", type text}, {\"offre\", type text}, {\"motif\", type text}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "a2b55fea-d182-513d-a2b2-cea94724cdd0"
+      },
+      {
+        "name": "Semaines",
+        "columns": [
+          {
+            "name": "semaine",
+            "sourceColumn": "semaine",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "lineageTag": "5ab04a52-d99c-5285-a76c-68a162de0457",
+            "formatString": "dd/MM/yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Semaines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"e797f3FqbmJmXiqXkYGRma6hoa6BEYJpCWcamsGZRsZwprEBFwA=\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"semaine\", type date}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "df94d270-f44e-58dc-8290-39725e2ef86a"
+      },
+      {
+        "name": "Canaux",
+        "columns": [
+          {
+            "name": "canal",
+            "sourceColumn": "canal",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "lineageTag": "9d2a4566-2d7f-582e-b2eb-78cd21777f18"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Canaux",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({\"e797f3JiXmIOV3hqEpdTfmlJZmFpajFXQGJRSWpeYmYRkA0A\"}), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Entetes, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Entetes)),",
+                "    Donnees = Table.TransformColumnTypes(Nulls, {{\"canal\", type text}}, \"en-US\")",
+                "in Donnees"
+              ]
+            }
+          }
+        ],
+        "lineageTag": "93ee6eaf-22f3-579a-93eb-8e65b7454676"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Relation0",
+        "fromTable": "Flux",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation1",
+        "fromTable": "Flux",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation2",
+        "fromTable": "Cohortes",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation3",
+        "fromTable": "Cohortes",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation4",
+        "fromTable": "Objectifs",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation5",
+        "fromTable": "Objectifs",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation6",
+        "fromTable": "Retards",
+        "fromColumn": "canal",
+        "toTable": "Canaux",
+        "toColumn": "canal",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation7",
+        "fromTable": "Retards",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Relation8",
+        "fromTable": "Rejets",
+        "fromColumn": "semaine",
+        "toTable": "Semaines",
+        "toColumn": "semaine",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3"
+  }
+}

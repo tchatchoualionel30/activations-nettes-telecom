@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Activations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "657ba32d-82f7-5187-be47-e18e7d62968b"
+  }
+}
